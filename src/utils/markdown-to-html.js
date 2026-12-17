@@ -1,5 +1,7 @@
 import { transformerCopyButton } from '@rehype-pretty/transformers';
+import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypePrettyCode from 'rehype-pretty-code';
+import rehypeSlug from 'rehype-slug';
 import rehypeStringify from 'rehype-stringify';
 import { remark } from 'remark';
 import remarkRehype from 'remark-rehype';
@@ -19,6 +21,8 @@ export default async function markdownToHtml(markdown) {
 				}),
 			],
 		})
+		.use(rehypeSlug)
+		.use(rehypeAutolinkHeadings, { properties: { className: ['post-heading-anchor'] } })
 		.use(rehypeStringify, { allowDangerousHtml: true })
 		.process(markdown);
 	return result.toString();

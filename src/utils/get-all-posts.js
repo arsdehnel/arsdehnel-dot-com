@@ -19,9 +19,12 @@ export default async function getAllPosts() {
 			}
 
 			const slugPartial = isDir ? dirEntry : dirEntry.replace('.md', '');
-			const post = await parsePost(slugPartial);
 
+			const post = await parsePost(slugPartial);
 			if (!post) {
+				return;
+			}
+			if (post.draft) {
 				return;
 			}
 
